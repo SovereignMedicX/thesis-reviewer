@@ -27,6 +27,25 @@ Llama a la skill cuando subas un TFG/TFM/tesis ya redactado y pidas revisarlo. F
 - "preparar TFG para entrega" / "preparar defensa de tesis"
 - "review my thesis" / "thesis defense preparation"
 
+## Prerrequisitos
+
+`thesis-reviewer` invoca otras dos skills durante el flujo de revisión y **no funcionará completa sin ellas**:
+
+| Skill | Rol en thesis-reviewer | Cómo obtenerla |
+|-------|------------------------|----------------|
+| **`cortex`** | Auditoría adversarial de ampliaciones (Agente 3), recuperación de asunciones ocultas (Agente 8) y pasada adversarial final (Agente 9). Sin cortex, el pilar "cero alucinación" se debilita. | Skill creada por otra autora; no se distribuye en GitHub. Si no la tienes instalada, contacta al autor de este repo. |
+| **`sci-search`** | Búsqueda y verificación de fuentes vía PubMed/CrossRef/OpenAlex (Agente 1). | [github.com/SovereignMedicX/sci-search](https://github.com/SovereignMedicX/sci-search) *(si está publicada)* |
+
+Opcionales pero recomendadas: `humanizer`, `avoid-ai-writing`, `veritas-engine`.
+
+Antes de ejecutar la skill, verifica que existan:
+
+```bash
+ls ~/.claude/skills/cortex ~/.claude/skills/sci-search
+```
+
+Si falta alguna, `thesis-reviewer` se ejecutará en modo degradado (saltará los pasos adversariales) y lo indicará en el `audit_trail.md` final.
+
 ## Instalación
 
 ### Claude Code
