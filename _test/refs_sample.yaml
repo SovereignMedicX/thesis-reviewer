@@ -1,0 +1,18 @@
+# Fixture: refs_sample.yaml
+# 3 referencias de prueba para source_validator.py
+# Resultado esperado: 2 validated, 1 problem (DOI_INVÁLIDO)
+
+- id: 1
+  citation_text: "Marrugat J, Elosua R, Marti H. Epidemiología de la cardiopatía isquémica en España. Rev Esp Cardiol. 2002;55(4):337-346."
+  doi: "10.1016/s0300-8932(02)76626-3"
+  # Resultado esperado: validated (DOI real, OA no garantizado)
+
+- id: 2
+  citation_text: "Taramasso M, Gavazzoni M, Zuber M, et al. Outcomes of TAVR in patients with bicuspid aortic valve vs tricuspid aortic valve. JACC Cardiovasc Interv. 2019;12(15):1461-1471."
+  doi: "10.1016/j.jcin.2019.04.019"
+  # Resultado esperado: validated
+
+- id: 3
+  citation_text: "García-Fernández MA, López-Pérez JM, Nicolás MF, et al. Role of myocardial contrast echocardiography during coronary angioplasty."
+  doi: "10.99999/doi-roto-fixture-2024"
+  # Resultado esperado: DOI_INVÁLIDO (DOI inventado para fixture)

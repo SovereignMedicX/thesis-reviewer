@@ -1,0 +1,5 @@
+Ecocardiografía transesofágica intraoperatoria en cirugía cardíaca.
+
+La ecocardiografía transesofágica intraoperatoria es una herramienta de monitorización hemodinámica que permite evaluar la función ventricular, la anatomía valvular y la presencia de patología estructural en tiempo real durante el procedimiento quirúrgico. Su uso sistemático en cirugía de válvula mitral y aórtica ha mejorado los resultados quirúrgicos al detectar complicaciones intraoperatorias de forma inmediata.
+
+La evaluación de la función sistólica del ventrículo izquierdo mediante la fracción de eyección es el parámetro más utilizado en la práctica clínica. Una fracción de eyección menor del cuarenta por ciento indica disfunción sistólica significativa y se asocia con mayor mortalidad perioperatoria. La disfunción diastólica, aunque menos valorada, también tiene impacto pronóstico en los pacientes sometidos a cirugía cardíaca con circulación extracorpórea.

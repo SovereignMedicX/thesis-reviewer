@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "full_text_path": "/Users/danielromero/.claude/skills/thesis-reviewer/_test/_fixture_source_1.txt",
+    "note": "Fuente con full text local disponible — será auditada"
+  },
+  {
+    "id": 2,
+    "full_text_path": "/Users/danielromero/.claude/skills/thesis-reviewer/_test/_fixture_source_2.txt",
+    "note": "Segunda fuente con full text — será auditada"
+  },
+  {
+    "id": 3,
+    "full_text_path": "",
+    "note": "Fuente paywall sin full text — debe ir a skipped_no_full_text"
+  }
+]

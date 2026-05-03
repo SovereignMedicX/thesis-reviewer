@@ -1,0 +1,7 @@
+Epidemiología de la cardiopatía isquémica en España: estudio de prevalencia.
+
+La cardiopatía isquémica es la principal causa de mortalidad cardiovascular en los países desarrollados. Los factores de riesgo cardiovascular clásicos incluyen hipertensión arterial, diabetes mellitus, dislipemia, tabaquismo y obesidad. La prevalencia de estos factores en la población española ha aumentado de forma progresiva en las últimas décadas, lo que se refleja en un incremento de los eventos coronarios agudos. El infarto agudo de miocardio representa la presentación más grave de la cardiopatía isquémica y su mortalidad hospitalaria ha disminuido significativamente gracias a las unidades de cuidados coronarios y la angioplastia primaria.
+
+Los estudios epidemiológicos españoles han demostrado que la incidencia de eventos coronarios es mayor en hombres que en mujeres en todos los grupos de edad, aunque esta diferencia se reduce después de la menopausia. La mortalidad por cardiopatía isquémica ha experimentado un descenso sostenido desde los años noventa, atribuible tanto a la reducción de factores de riesgo como a la mejora de los tratamientos disponibles.
+
+La estratificación del riesgo cardiovascular mediante scores como SCORE permite identificar a los pacientes con mayor probabilidad de presentar un evento cardiovascular mayor en los próximos diez años. Esta herramienta es fundamental en atención primaria para la prevención primaria de la enfermedad cardiovascular.
