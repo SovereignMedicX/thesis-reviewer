@@ -1,10 +1,17 @@
-# thesis-reviewer
+# thesis-reviewer (bundle)
 
-Skill para Claude Code, Claude.ai y Codex (OpenAI) que orquesta la **revisión y mejora de trabajos académicos finales** (TFG, TFM, tesis doctoral) con cero tolerancia a la alucinación.
+Bundle de Claude Code, Claude.ai y Codex (OpenAI) para la **revisión y mejora de trabajos académicos finales** (TFG, TFM, tesis doctoral) con cero tolerancia a la alucinación.
 
-No escribe trabajos desde cero. Recibe un documento ya redactado y coordina dieciséis sub-agentes especializados para verificar fuentes, auditar cita ↔ claim, detectar plagio, controlar coherencia metodológica, ampliar contenido solo con respaldo bibliográfico, pulir estilo académico, organizar bibliografía (APA o Vancouver), anticipar preguntas de tribunal y generar el documento final en `.docx` con control de cambios nativo más un audit trail trazable.
+Incluye dos skills que se complementan:
 
-## Qué hace
+| Skill | Rol | Autoría |
+|-------|-----|---------|
+| **`thesis-reviewer`** | Orquestador de la revisión: 16 sub-agentes que verifican fuentes, auditan cita ↔ claim, detectan plagio, controlan coherencia metodológica, amplían con respaldo bibliográfico, organizan bibliografía y generan `.docx` con `track changes`. | Daniel Romero ([@SovereignMedicX](https://github.com/SovereignMedicX)) |
+| **`cortex`** | Motor cognitivo de autocrítica adversarial. Lanza subagentes independientes que atacan las conclusiones antes de entregarlas, identificando fallos lógicos y asunciones ocultas. | Pepper *(incluida con permiso explícito — ver [ATTRIBUTION.md](ATTRIBUTION.md))* |
+
+`thesis-reviewer` invoca a `cortex` en tres puntos del flujo (Agentes 3, 8 y 9) para garantizar el pilar "cero alucinación". Por eso van juntas.
+
+## Qué hace `thesis-reviewer`
 
 - **Verificación de fuentes**: DOI + open access + retracciones (PubMed, CrossRef, OpenAlex, Unpaywall).
 - **Auditoría cita ↔ claim**: cada afirmación se traza a la fuente que la respalda.
@@ -27,85 +34,90 @@ Llama a la skill cuando subas un TFG/TFM/tesis ya redactado y pidas revisarlo. F
 - "preparar TFG para entrega" / "preparar defensa de tesis"
 - "review my thesis" / "thesis defense preparation"
 
-## Prerrequisitos
-
-`thesis-reviewer` invoca otras dos skills durante el flujo de revisión y **no funcionará completa sin ellas**:
-
-| Skill | Rol en thesis-reviewer | Cómo obtenerla |
-|-------|------------------------|----------------|
-| **`cortex`** | Auditoría adversarial de ampliaciones (Agente 3), recuperación de asunciones ocultas (Agente 8) y pasada adversarial final (Agente 9). Sin cortex, el pilar "cero alucinación" se debilita. | Skill creada por otra autora; no se distribuye en GitHub. Si no la tienes instalada, contacta al autor de este repo. |
-| **`sci-search`** | Búsqueda y verificación de fuentes vía PubMed/CrossRef/OpenAlex (Agente 1). | [github.com/SovereignMedicX/sci-search](https://github.com/SovereignMedicX/sci-search) *(si está publicada)* |
-
-Opcionales pero recomendadas: `humanizer`, `avoid-ai-writing`, `veritas-engine`.
-
-Antes de ejecutar la skill, verifica que existan:
-
-```bash
-ls ~/.claude/skills/cortex ~/.claude/skills/sci-search
-```
-
-Si falta alguna, `thesis-reviewer` se ejecutará en modo degradado (saltará los pasos adversariales) y lo indicará en el `audit_trail.md` final.
-
 ## Instalación
 
-### Claude Code
+### Claude Code (recomendado: instalador automático)
 
 ```bash
-git clone https://github.com/SovereignMedicX/thesis-reviewer.git ~/.claude/skills/thesis-reviewer
+git clone https://github.com/SovereignMedicX/thesis-reviewer.git ~/Downloads/thesis-reviewer-bundle
+cd ~/Downloads/thesis-reviewer-bundle
+bash install.sh
 ```
 
-Reinicia Claude Code y la skill quedará disponible automáticamente.
+El script copia ambas skills a `~/.claude/skills/thesis-reviewer/` y `~/.claude/skills/cortex/`. Si ya existen, hace backup con timestamp antes de sobreescribir. Reinicia Claude Code y ambas skills estarán disponibles.
+
+#### Instalación manual
+
+```bash
+git clone https://github.com/SovereignMedicX/thesis-reviewer.git
+cp -R thesis-reviewer/skills/thesis-reviewer ~/.claude/skills/
+cp -R thesis-reviewer/skills/cortex ~/.claude/skills/
+```
 
 ### Claude.ai
 
-Empaqueta el repo como archivo `.skill` (un ZIP renombrado) y súbelo desde `Settings → Capabilities → Skills`:
+Empaqueta cada skill como archivo `.skill` separado y súbelas desde `Settings → Capabilities → Skills`:
 
 ```bash
-cd ~/Projects
-zip -r thesis-reviewer.skill thesis-reviewer -x "*.git*"
+cd skills
+zip -r ../thesis-reviewer.skill thesis-reviewer
+zip -r ../cortex.skill cortex
 ```
+
+Sube **ambos** archivos `.skill`. `thesis-reviewer` necesita encontrar a `cortex` instalada para el flujo completo.
 
 ### Codex (OpenAI)
 
-Compatible vía el plugin `codex` de Claude Code o directamente como referencia de prompt; usa `SKILL.md` como system prompt base.
+Compatible vía el plugin `codex` de Claude Code o como referencia de prompt; usa `skills/thesis-reviewer/SKILL.md` como system prompt base.
 
-## Estructura
+## Skills opcionales recomendadas
+
+`thesis-reviewer` también puede invocar (si están instaladas):
+
+- [`sci-search`](https://github.com/SovereignMedicX/sci-search) *(si está publicada)* — búsqueda sistemática de literatura científica con verificación PubMed/CrossRef.
+- `humanizer` — elimina patrones de escritura tipo IA del resultado final.
+- `avoid-ai-writing` — auditoría adicional de estilo.
+- `veritas-engine` — calibración epistémica.
+
+Si no están, `thesis-reviewer` se ejecuta en modo degradado y lo indica en `audit_trail.md`.
+
+## Estructura del bundle
 
 ```
-thesis-reviewer/
-├── SKILL.md                          # Prompt maestro y orquestación
-├── _changelog.md                     # Historial de versiones
-├── references/
-│   ├── pdf_ingestion_sop.md          # SOP para ingestar TFM en PDF
-│   ├── track_changes_design.md       # Diseño del control de cambios .docx
-│   ├── university_guidelines_template.md
-│   └── documentacion-v1.pdf          # Documentación extendida
-├── scripts/
-│   ├── source_validator.py           # Verifica DOI + open access + retracciones
-│   ├── originality_check.py          # Detección de plagio / auto-plagio
-│   └── track_changes.py              # Genera .docx con track changes
-└── _test/                            # Fixtures para testing
-    ├── doc_with_copy.md
-    ├── refs_sample.yaml
-    ├── sources_sample.json
-    └── _fixture_source_*.txt
+thesis-reviewer/                       # repo
+├── README.md                          # este archivo
+├── LICENSE                            # MIT
+├── ATTRIBUTION.md                     # créditos a Pepper (cortex)
+├── install.sh                         # instalador automatizado
+├── .gitignore
+└── skills/
+    ├── thesis-reviewer/
+    │   ├── SKILL.md                   # prompt maestro y orquestación
+    │   ├── _changelog.md
+    │   ├── references/
+    │   │   ├── pdf_ingestion_sop.md
+    │   │   ├── track_changes_design.md
+    │   │   ├── university_guidelines_template.md
+    │   │   └── documentacion-v1.pdf
+    │   ├── scripts/
+    │   │   ├── source_validator.py    # verifica DOI + OA + retracciones
+    │   │   ├── originality_check.py   # detección de plagio
+    │   │   └── track_changes.py       # genera .docx con track changes
+    │   └── _test/                     # fixtures
+    └── cortex/
+        ├── SKILL.md                   # motor cognitivo adversarial
+        └── INSTALL.md
 ```
 
-## Dependencias
+## Dependencias Python
 
-Los scripts de Python requieren:
+Los scripts de `thesis-reviewer` requieren:
 
 ```bash
 pip install requests pyyaml python-docx
 ```
 
-Adicionalmente, `source_validator.py` consulta APIs públicas (CrossRef, OpenAlex, Unpaywall) — no requiere keys.
-
-## Skills relacionadas
-
-- [`sci-search`](https://github.com/SovereignMedicX/sci-search) — búsqueda sistemática de literatura científica con verificación.
-- [`protocol-reviewer`](https://github.com/SovereignMedicX/protocol-reviewer) — revisión de protocolos médicos con citas Vancouver.
-- [`causal-audit`](https://github.com/SovereignMedicX/causal-audit) — auditoría adversarial de cadenas causales.
+Las APIs públicas (CrossRef, OpenAlex, Unpaywall, PubMed E-utilities) no requieren keys.
 
 ## NO usar para
 
@@ -116,8 +128,10 @@ Adicionalmente, `source_validator.py` consulta APIs públicas (CrossRef, OpenAle
 
 ## Licencia
 
-MIT — ver [LICENSE](LICENSE).
+MIT — ver [LICENSE](LICENSE). Aplica a ambas skills (`thesis-reviewer` y `cortex`) con permiso explícito de los respectivos autores. Detalle de autoría en [ATTRIBUTION.md](ATTRIBUTION.md).
 
-## Autor
+## Autor del bundle
 
-[@SovereignMedicX](https://github.com/SovereignMedicX) · Anestesiólogo cardiotorácico construyendo herramientas de razonamiento médico-académico riguroso.
+[@SovereignMedicX](https://github.com/SovereignMedicX) — Anestesiólogo cardiotorácico construyendo herramientas de razonamiento médico-académico riguroso.
+
+`cortex` es obra original de **Pepper**, incluida en este bundle con su permiso explícito.
